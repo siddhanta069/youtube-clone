@@ -11,3 +11,33 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id              String   @id      @default(uuid())
+  email           String   @unique
+  username        String   @unique
+  password        String
+  gender          Gender
+  channelName     String?
+  banner          String?
+  profilePicture  String?
+  suscriberCount  Int      @default(0)
+  description     String?
+  uploads         Uploads[]
+}
+
+model Uploads {
+  id              String   @id      @default(uuid())
+  slug            String
+  videoUrl        String
+  thumbnailUrl    String
+  userId          String 
+  user            User     @relation(fields: [userId], references: [id])
+  createdAt       DateTime @default(now())
+}
+
+enum Gender {
+  Male
+  Female
+  Other
+}
